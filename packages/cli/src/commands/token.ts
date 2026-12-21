@@ -9,7 +9,7 @@ import {
   readTokenMetadata,
   tokenJson,
 } from '@nostro-labs/nostro'
-import { COMMON, CliError, UsageError, flag, positionals, string } from '../args.js'
+import { COMMON, UsageError, flag, positionals, string } from '../args.js'
 import { stringSetting } from '../config.js'
 import type { Command } from '../command.js'
 import { COMMON_HELP, withStore } from '../command.js'

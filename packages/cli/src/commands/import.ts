@@ -256,7 +256,7 @@ ${COMMON_HELP}`,
           const rawAsset = row.cells.get('asset')
           const resolved = rawAsset === undefined || rawAsset === ''
             ? undefined
-            : await resolveAssetForAmount(store, rawAsset)
+            : await resolveAssetForAmount(backend, rawAsset)
           expectation = expectationOf(rowArgs(row.cells), tenantId, resolved)
         } catch (err) {
           if (err instanceof UsageError || err instanceof UnregisteredTokenError) {

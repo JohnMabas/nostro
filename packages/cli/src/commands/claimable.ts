@@ -8,7 +8,7 @@ import {
 import { COMMON, UsageError, afterSeq, flag, integer, positionals, string, tenant } from '../args.js'
 import type { Command } from '../command.js'
 import { COMMON_HELP, withStore } from '../command.js'
-import { assetLabel, memoLabel, money, when } from '../format.js'
+import { assetLabel, memoLabel, when } from '../format.js'
 import { clean, json, table, write } from '../io.js'
 
 function findMatchingExpectation(

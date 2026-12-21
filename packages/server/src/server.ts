@@ -407,10 +407,13 @@ function uint64(field: string, value: string): bigint {
 }
 
 interface ScheduleBody { dueAfterDays?: number; expiresAfterDays?: number; referencePattern:string; account:string; amount:string; asset?:string; direction?:'credit'|'debit'; memo?:{type:'text'|'id'|'hash'|'return'; value:string}; payers?:string[]; cadence:{kind:'daily'}|{kind:'weekly';day:number}|{kind:'monthly';day:number}; startAt:string; endAt?:string }
-function toNewSchedule(tenantId: string, b: ScheduleBody): NewSchedule {
-  let asset: AssetId
-  try { asset = b.asset === undefined || b.asset === 'native' ? NATIVE : parseAsset(b.asset) } catch (err) {
+async function toNewSchedule(store: Store, tenantId: string, b: ScheduleBody): Promise<NewSchedule> {
+  let resolved: { asset: AssetId; decimals: number }
+  try {
+    resolved = await resolveAssetForAmount(store, b.asset)
+  } catch (err) {
     if (err instanceof InvalidAssetError) throw invalid(`asset must be "native", CODE:ISSUER, contract:C..., or pool:<64 lowercase hex>: ${err.message}`)
+    if (err instanceof UnregisteredTokenError) throw invalid(err.message)
     throw err
   }
   let amount: Money
