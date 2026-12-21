@@ -54,7 +54,6 @@ import type {
   NewTokenRegistration,
   NewWalletLimit,
   MovementValuation,
-  MovementOrigin,
   NewAccountEntity,
   NewAccountOpening,
   NewEntity,

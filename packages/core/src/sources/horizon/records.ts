@@ -23,7 +23,8 @@ export interface HorizonEffect {
   readonly account_muxed_id?: string
   readonly type: string
   readonly created_at: string
-  // account_credited / account_debited
+  // account_credited / account_debited / claimable_balance_claimed
+  readonly asset?: string
   readonly asset_type?: string
   readonly asset_code?: string
   readonly asset_issuer?: string

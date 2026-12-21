@@ -16,7 +16,7 @@ import { randomUUID } from 'node:crypto'
 import { AsyncLocalStorage } from 'node:async_hooks'
 import pg from 'pg'
 import type { Pool, PoolClient, QueryResultRow } from 'pg'
-import { EventHistoryPrunedError } from '@nostro-labs/nostro'
+import { EventHistoryPrunedError, parseAsset } from '@nostro-labs/nostro'
 import type {
   ExportBatch,
   NewExportBatch,

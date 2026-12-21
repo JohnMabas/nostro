@@ -138,14 +138,14 @@ function memoOf(raw: MovementJson['memo']): Memo | null {
 }
 
 function movementOf(raw: DecisionInputsJson['movement']): Movement {
-  const { tenantId, amount, asset, memo, origin, muxedId, occurredAt, createdAt, ...rest } = raw
+  const { tenantId, amount, asset, memo, origin, muxedId, occurredAt, createdAt, counterAmount, counterAsset, ...rest } = raw
   return {
     ...rest,
     tenantId,
     amount: moneyFromJson(amount, asset),
     counterAmount:
-      raw.counterAmount != null && raw.counterAsset != null
-        ? Money.parse(raw.counterAmount, raw.counterAsset)
+      counterAmount !== null && counterAmount !== undefined && counterAsset !== null && counterAsset !== undefined
+        ? moneyFromJson(counterAmount, counterAsset)
         : null,
     muxedId: muxedId === null ? null : BigInt(muxedId),
     memo: memoOf(memo),
@@ -162,10 +162,6 @@ function expectationOf(raw: DecisionCandidateJson['expectation']): Expectation {
     ...rest,
     tenantId,
     amount: moneyFromJson(amount, asset),
-    counterAmount:
-      raw.counterAmount != null && raw.counterAsset != null
-        ? Money.parse(raw.counterAmount, raw.counterAsset)
-        : null,
     muxedId: muxedId === null ? null : BigInt(muxedId),
     memo: memoOf(memo),
     payers: [...payers],

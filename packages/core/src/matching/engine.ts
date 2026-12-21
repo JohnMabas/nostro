@@ -155,21 +155,22 @@ export function decide(
       if (originHasIdentifierMatch || movement.memo === null) {
         return { ...viaOrigin, memoSource: 'origin' }
       }
-      const viaClaim = decideSingleMemo(movement, candidates, options)
+      const viaClaim = decideSingleMemo(movement, candidates, options, considered)
       return viaClaim.outcome === 'ignore' ? viaClaim : { ...viaClaim, memoSource: 'claim' }
     }
-    const viaClaim = decideSingleMemo(movement, candidates, options)
+    const viaClaim = decideSingleMemo(movement, candidates, options, considered)
     return viaClaim.outcome === 'ignore'
       ? viaClaim
       : { ...viaClaim, memoSource: movement.memo === null ? null : 'claim' }
   }
-  return decideSingleMemo(movement, candidates, options)
+  return decideSingleMemo(movement, candidates, options, considered)
 }
 
 function decideSingleMemo(
   movement: Movement,
   candidates: readonly Candidate[],
   options: DecideOptions = {},
+  considered?: number,
 ): Decision {
   const strategies = options.strategies ?? DEFAULT_STRATEGIES
   const threshold = options.threshold ?? 0.7
@@ -178,9 +179,6 @@ function decideSingleMemo(
 
   if (movement.kind === 'fee') {
     return { outcome: 'ignore', reason: 'network fee: posted to expense, never matched' }
-  }
-  if (movement.kind === 'clawback') {
-    return { outcome: 'ignore', reason: 'clawback: posted to its own account, never matched' }
   }
 
   const rawSignals = candidates.map((candidate) => ({

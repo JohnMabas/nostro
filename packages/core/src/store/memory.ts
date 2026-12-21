@@ -23,7 +23,6 @@ import type {
   ClaimableBalance,
   ClaimableBalanceQuery,
   ClaimableStatus,
-  ConfirmationStatus,
   CursorKey,
   DecisionRecord,
   MovementConfirmation,
@@ -79,7 +78,6 @@ import {
   assertValidNewExpectation,
   assertValidNewMovement,
   assertValidNewToken,
-  ValidationError,
   assertValidNewWalletLimit,
 } from '../model/index.js'
 import type {

@@ -124,7 +124,7 @@ async function pageOrEmpty<T extends { paging_token: string }>(
   try {
     return await client.page<T>(path, query)
   } catch (err) {
-    if (isNotFound(err)) return { records: [], lastCursor: null }
+    if (isNotFound(err)) return { records: [], lastCursor: null, latestLedger: null }
     throw err
   }
 }

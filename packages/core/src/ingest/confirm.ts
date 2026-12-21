@@ -81,11 +81,6 @@ export function needsConfirmation(movement: Movement, rules: readonly ConfirmAbo
   // the movement's decimals, which the registry fixed at ingest.
   const scaled = (value: string, decimals: number): bigint => {
     const [whole = '0', fraction = ''] = value.split('.')
-    if (fraction.length > decimals) {
-      // A threshold finer than the asset's precision rounds down cleanly? No: keep exact comparison by scaling both.
-      const scale = fraction.length
-      return BigInt(whole + fraction)
-    }
     const padded = fraction.padEnd(decimals, '0')
     return BigInt(whole + padded)
   }

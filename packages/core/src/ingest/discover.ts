@@ -142,8 +142,8 @@ export async function discoverAllRules(options: {
       tenantId: options.tenantId,
       sponsor: rule.sponsor,
       maxAccounts: rule.maxAccounts,
-      pageSize: options.pageSize,
-      now: options.now,
+      ...(options.pageSize === undefined ? {} : { pageSize: options.pageSize }),
+      ...(options.now === undefined ? {} : { now: options.now }),
     })
     const refreshed = (await options.store.getDiscoveryRule(options.tenantId, rule.sponsor)) ?? rule
     reports.push({ ...report, rule: refreshed })

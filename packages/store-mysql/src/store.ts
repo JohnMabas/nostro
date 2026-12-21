@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto'
 import mysql from 'mysql2/promise'
 import type { Pool, PoolConnection } from 'mysql2/promise'
 import type { ResultSetHeader, RowDataPacket } from 'mysql2'
-import { EventHistoryPrunedError, sourceRecordKey } from '@nostro-labs/nostro'
+import { EventHistoryPrunedError, sourceRecordKey, parseAsset } from '@nostro-labs/nostro'
 import type {
   ExportBatch,
   NewExportBatch,
@@ -56,7 +56,6 @@ import type {
   MovementConfirmationQuery,
   MovementConflict,
   MovementQuery,
-  AssetId,
   DiscoveryRule,
   NewDiscoveryRule,
   WalletLimit,

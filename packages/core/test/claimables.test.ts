@@ -97,10 +97,10 @@ describe('claimable origin matching (#179) and waiting balances (#180)', () => {
         { depthSize: 'small', withCrossShrink: true },
         fc.constant<ClaimablePredicate>({ unconditional: true }),
         timeLeaf,
-        fc.record({ not: tie('tree') }),
-        fc.record({ and: fc.array(tie('tree'), { minLength: 1, maxLength: 3 }) }),
+        fc.record({ not: tie('tree') as fc.Arbitrary<ClaimablePredicate> }),
+        fc.record({ and: fc.array(tie('tree') as fc.Arbitrary<ClaimablePredicate>, { minLength: 1, maxLength: 3 }) }),
       ),
-    })).tree
+    })).tree as fc.Arbitrary<ClaimablePredicate>
 
     fc.assert(
       fc.property(predArb, (predicate) => {

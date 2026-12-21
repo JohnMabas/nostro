@@ -9,7 +9,8 @@
  * balance costs one extra call to read its create operation, which is where
  * the payer's memo lives.
  */
-import type { CursorKey, Store } from '../store/index.js'
+import type { Store } from '../store/index.js'
+import type { CursorKey } from '../model/index.js'
 import type { AssetId } from '../money/index.js'
 import type { ClaimableStatus, NewClaimableBalance } from '../model/index.js'
 import { claimWindow } from '../sources/horizon/predicates.js'
