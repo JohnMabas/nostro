@@ -55,7 +55,7 @@ describe('path payment counterAmount (#184)', () => {
   it('includes what was sent in WRONG_ASSET detail', async () => {
     const store = new MemoryStore()
     await store.transaction(async (tx) => {
-      const exp = await tx.insertExpectation({ tenantId: TENANT, reference: 'INV-PATH', account: ACCOUNT, amount: Money.parse('10', USDC), memo: { type: 'text', value: 'INV-PATH' } })
+      const exp = await tx.insertExpectation({ tenantId: TENANT, reference: 'INV-PATH', account: ACCOUNT, amount: Money.parse('10', USDC) })
       const res = await tx.insertMovements([
         {
           tenantId: TENANT,
@@ -67,7 +67,6 @@ describe('path payment counterAmount (#184)', () => {
           kind: 'transfer',
           amount: Money.parse('10', NATIVE),
           counterAmount: Money.parse('100', USDC),
-          memo: { type: 'text', value: 'INV-PATH' },
           ledger: 1,
           occurredAt: new Date('2026-10-06T00:00:00Z'),
         },
