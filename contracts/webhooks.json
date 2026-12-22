@@ -70,6 +70,55 @@
           "data": {
             "additionalProperties": false,
             "properties": {
+              "claimableBalance": {
+                "$ref": "#/components/schemas/ClaimableBalance"
+              }
+            },
+            "required": [
+              "claimableBalance"
+            ],
+            "type": "object"
+          },
+          "id": {
+            "type": "string"
+          },
+          "seq": {
+            "type": "integer"
+          },
+          "subjectId": {
+            "type": "string"
+          },
+          "type": {
+            "const": "claimable_balance.waiting"
+          }
+        },
+        "required": [
+          "id",
+          "seq",
+          "type",
+          "subjectId",
+          "createdAt",
+          "data"
+        ],
+        "type": "object"
+      },
+      "schema": "ClaimableBalanceWaitingEvent",
+      "signatureHeader": "Nostro-Signature",
+      "type": "claimable_balance.waiting"
+    },
+    {
+      "eventIdHeader": "Nostro-Event-Id",
+      "eventTypeHeader": "Nostro-Event-Type",
+      "payloadShape": {
+        "additionalProperties": false,
+        "properties": {
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "data": {
+            "additionalProperties": false,
+            "properties": {
               "exception": {
                 "$ref": "#/components/schemas/Exception"
               }

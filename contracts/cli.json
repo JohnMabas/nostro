@@ -270,6 +270,99 @@
       "usage": "<move> [options]"
     },
     {
+      "name": "check-wallets",
+      "options": {
+        "account": {
+          "multiple": true,
+          "type": "string"
+        },
+        "api": {
+          "type": "string"
+        },
+        "burst": {
+          "type": "string"
+        },
+        "config": {
+          "type": "string"
+        },
+        "db": {
+          "type": "string"
+        },
+        "help": {
+          "short": "h",
+          "type": "boolean"
+        },
+        "horizon": {
+          "type": "string"
+        },
+        "json": {
+          "type": "boolean"
+        },
+        "network": {
+          "type": "string"
+        },
+        "profile": {
+          "type": "string"
+        },
+        "rate-limit": {
+          "type": "string"
+        },
+        "tenant": {
+          "type": "string"
+        }
+      },
+      "summary": "Check watched accounts for frozen trustlines, missing trustlines, closures and low/high balances",
+      "supportsJson": true,
+      "supportsJsonl": false,
+      "usage": "[options]"
+    },
+    {
+      "name": "claimable",
+      "options": {
+        "account": {
+          "type": "string"
+        },
+        "after": {
+          "type": "string"
+        },
+        "all": {
+          "type": "boolean"
+        },
+        "api": {
+          "type": "string"
+        },
+        "config": {
+          "type": "string"
+        },
+        "db": {
+          "type": "string"
+        },
+        "help": {
+          "short": "h",
+          "type": "boolean"
+        },
+        "json": {
+          "type": "boolean"
+        },
+        "limit": {
+          "type": "string"
+        },
+        "profile": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "tenant": {
+          "type": "string"
+        }
+      },
+      "summary": "Show claimable balances waiting for watched accounts, and any matching open invoice",
+      "supportsJson": true,
+      "supportsJsonl": false,
+      "usage": "[options]"
+    },
+    {
       "name": "config",
       "options": {
         "account": {
@@ -320,6 +413,59 @@
       "usage": "[options]"
     },
     {
+      "name": "discover",
+      "options": {
+        "account": {
+          "multiple": true,
+          "type": "string"
+        },
+        "api": {
+          "type": "string"
+        },
+        "burst": {
+          "type": "string"
+        },
+        "config": {
+          "type": "string"
+        },
+        "db": {
+          "type": "string"
+        },
+        "help": {
+          "short": "h",
+          "type": "boolean"
+        },
+        "horizon": {
+          "type": "string"
+        },
+        "json": {
+          "type": "boolean"
+        },
+        "max": {
+          "type": "string"
+        },
+        "network": {
+          "type": "string"
+        },
+        "profile": {
+          "type": "string"
+        },
+        "rate-limit": {
+          "type": "string"
+        },
+        "sponsor": {
+          "type": "string"
+        },
+        "tenant": {
+          "type": "string"
+        }
+      },
+      "summary": "Find and watch customer wallets sponsored by a platform account",
+      "supportsJson": true,
+      "supportsJsonl": false,
+      "usage": "<add|list|remove|run> [options]"
+    },
+    {
       "name": "doctor",
       "options": {
         "account": {
@@ -358,6 +504,9 @@
           "type": "string"
         },
         "profile": {
+          "type": "string"
+        },
+        "rpc": {
           "type": "string"
         },
         "tenant": {
@@ -581,6 +730,9 @@
         "expires": {
           "type": "string"
         },
+        "fingerprint": {
+          "type": "boolean"
+        },
         "help": {
           "short": "h",
           "type": "boolean"
@@ -605,6 +757,9 @@
           "type": "string"
         },
         "muxed-id": {
+          "type": "string"
+        },
+        "network": {
           "type": "string"
         },
         "payer": {
@@ -989,6 +1144,49 @@
       "usage": "<create|list|rotate|revoke> [options]"
     },
     {
+      "name": "limit",
+      "options": {
+        "account": {
+          "type": "string"
+        },
+        "api": {
+          "type": "string"
+        },
+        "asset": {
+          "type": "string"
+        },
+        "config": {
+          "type": "string"
+        },
+        "db": {
+          "type": "string"
+        },
+        "help": {
+          "short": "h",
+          "type": "boolean"
+        },
+        "json": {
+          "type": "boolean"
+        },
+        "max": {
+          "type": "string"
+        },
+        "min": {
+          "type": "string"
+        },
+        "profile": {
+          "type": "string"
+        },
+        "tenant": {
+          "type": "string"
+        }
+      },
+      "summary": "Set, list or remove minimum/maximum wallet balance limits",
+      "supportsJson": true,
+      "supportsJsonl": false,
+      "usage": "<set|list|remove> [options]"
+    },
+    {
       "name": "load",
       "options": {
         "api": {
@@ -1354,6 +1552,13 @@
         "config": {
           "type": "string"
         },
+        "confirm-above": {
+          "multiple": true,
+          "type": "string"
+        },
+        "confirm-horizon": {
+          "type": "string"
+        },
         "db": {
           "type": "string"
         },
@@ -1361,7 +1566,16 @@
           "short": "h",
           "type": "boolean"
         },
+        "horizon": {
+          "type": "string"
+        },
         "json": {
+          "type": "boolean"
+        },
+        "network": {
+          "type": "string"
+        },
+        "pair-transfers": {
           "type": "boolean"
         },
         "profile": {
@@ -1765,6 +1979,13 @@
         "config": {
           "type": "string"
         },
+        "confirm-above": {
+          "multiple": true,
+          "type": "string"
+        },
+        "confirm-horizon": {
+          "type": "string"
+        },
         "db": {
           "type": "string"
         },
@@ -1963,6 +2184,43 @@
       "supportsJson": true,
       "supportsJsonl": false,
       "usage": "[remove <id>] [options]"
+    },
+    {
+      "name": "token",
+      "options": {
+        "api": {
+          "type": "string"
+        },
+        "config": {
+          "type": "string"
+        },
+        "db": {
+          "type": "string"
+        },
+        "help": {
+          "short": "h",
+          "type": "boolean"
+        },
+        "json": {
+          "type": "boolean"
+        },
+        "network": {
+          "type": "string"
+        },
+        "profile": {
+          "type": "string"
+        },
+        "rpc": {
+          "type": "string"
+        },
+        "tenant": {
+          "type": "string"
+        }
+      },
+      "summary": "Register and inspect Stellar Asset Contracts and SEP-41 contract tokens",
+      "supportsJson": true,
+      "supportsJsonl": false,
+      "usage": "<add|list> [options]"
     }
   ],
   "format": "nostro-cli-v1",

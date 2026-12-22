@@ -1129,6 +1129,380 @@
           ],
           "type": "object"
         },
+        "ClaimableBalance": {
+          "additionalProperties": false,
+          "properties": {
+            "account": {
+              "type": "string"
+            },
+            "amount": {
+              "pattern": "^[0-9]+(\\.[0-9]+)?$",
+              "type": "string"
+            },
+            "asset": {
+              "type": "string"
+            },
+            "balanceId": {
+              "type": "string"
+            },
+            "claimableFrom": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "claimableUntil": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "conditions": {
+              "anyOf": [
+                {},
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "createdAt": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "creator": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "id": {
+              "type": "string"
+            },
+            "ledger": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "memo": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/Memo"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "network": {
+              "type": "string"
+            },
+            "seq": {
+              "type": "integer"
+            },
+            "status": {
+              "enum": [
+                "waiting",
+                "claimed",
+                "gone"
+              ]
+            },
+            "txHash": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "updatedAt": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "seq",
+            "network",
+            "account",
+            "balanceId",
+            "amount",
+            "asset",
+            "creator",
+            "memo",
+            "txHash",
+            "ledger",
+            "claimableFrom",
+            "claimableUntil",
+            "conditions",
+            "status",
+            "createdAt",
+            "updatedAt"
+          ],
+          "type": "object"
+        },
+        "ClaimableBalanceEntry": {
+          "additionalProperties": false,
+          "properties": {
+            "account": {
+              "type": "string"
+            },
+            "amount": {
+              "pattern": "^[0-9]+(\\.[0-9]+)?$",
+              "type": "string"
+            },
+            "asset": {
+              "type": "string"
+            },
+            "balanceId": {
+              "type": "string"
+            },
+            "claimableFrom": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "claimableUntil": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "conditions": {
+              "anyOf": [
+                {},
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "createdAt": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "creator": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "id": {
+              "type": "string"
+            },
+            "ledger": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "matchingExpectation": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "amount": {
+                      "pattern": "^[0-9]+(\\.[0-9]+)?$",
+                      "type": "string"
+                    },
+                    "asset": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "reference": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "enum": [
+                        "open",
+                        "partially_paid",
+                        "settled",
+                        "cancelled"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "reference",
+                    "amount",
+                    "asset",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "memo": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/Memo"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "network": {
+              "type": "string"
+            },
+            "seq": {
+              "type": "integer"
+            },
+            "status": {
+              "enum": [
+                "waiting",
+                "claimed",
+                "gone"
+              ]
+            },
+            "txHash": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "updatedAt": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "seq",
+            "network",
+            "account",
+            "balanceId",
+            "amount",
+            "asset",
+            "creator",
+            "memo",
+            "txHash",
+            "ledger",
+            "claimableFrom",
+            "claimableUntil",
+            "conditions",
+            "status",
+            "createdAt",
+            "updatedAt",
+            "matchingExpectation"
+          ],
+          "type": "object"
+        },
+        "ClaimableBalancePage": {
+          "additionalProperties": false,
+          "properties": {
+            "data": {
+              "items": {
+                "$ref": "#/components/schemas/ClaimableBalanceEntry"
+              },
+              "type": "array"
+            },
+            "next": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "data",
+            "next"
+          ],
+          "type": "object"
+        },
+        "ClaimableBalanceWaitingEvent": {
+          "additionalProperties": false,
+          "properties": {
+            "createdAt": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "data": {
+              "additionalProperties": false,
+              "properties": {
+                "claimableBalance": {
+                  "$ref": "#/components/schemas/ClaimableBalance"
+                }
+              },
+              "required": [
+                "claimableBalance"
+              ],
+              "type": "object"
+            },
+            "id": {
+              "type": "string"
+            },
+            "seq": {
+              "type": "integer"
+            },
+            "subjectId": {
+              "type": "string"
+            },
+            "type": {
+              "const": "claimable_balance.waiting"
+            }
+          },
+          "required": [
+            "id",
+            "seq",
+            "type",
+            "subjectId",
+            "createdAt",
+            "data"
+          ],
+          "type": "object"
+        },
         "ClosePeriodResponse": {
           "properties": {
             "closed": {
@@ -1437,6 +1811,7 @@
           "discriminator": {
             "mapping": {
               "allocation.reversed": "#/components/schemas/AllocationReversedEvent",
+              "claimable_balance.waiting": "#/components/schemas/ClaimableBalanceWaitingEvent",
               "exception.dismissed": "#/components/schemas/ExceptionDismissedEvent",
               "exception.opened": "#/components/schemas/ExceptionOpenedEvent",
               "exception.resolved": "#/components/schemas/ExceptionResolvedEvent",
@@ -1487,6 +1862,9 @@
             },
             {
               "$ref": "#/components/schemas/JournalPostedEvent"
+            },
+            {
+              "$ref": "#/components/schemas/ClaimableBalanceWaitingEvent"
             }
           ],
           "type": "object"
@@ -1569,7 +1947,8 @@
                 "REFUND_UNLINKED",
                 "BALANCE_ATTESTATION_FAILED",
                 "SOURCE_GAP_DETECTED",
-                "ENRICHMENT_MISSING"
+                "ENRICHMENT_MISSING",
+                "WALLET_PROBLEM"
               ]
             },
             "detail": {
@@ -1896,6 +2275,17 @@
                 }
               ]
             },
+            "fingerprintSuffix": {
+              "anyOf": [
+                {
+                  "pattern": "^[0-9]{1,20}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
             "id": {
               "type": "string"
             },
@@ -1980,6 +2370,7 @@
             "status",
             "cancelReason",
             "metadata",
+            "fingerprintSuffix",
             "createdAt",
             "updatedAt"
           ],
@@ -2898,6 +3289,27 @@
             "asset": {
               "type": "string"
             },
+            "counterAmount": {
+              "anyOf": [
+                {
+                  "pattern": "^[0-9]+(\\.[0-9]+)?$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "counterAsset": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
             "counterparty": {
               "anyOf": [
                 {
@@ -3009,6 +3421,16 @@
                 }
               ]
             },
+            "origin": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MovementOrigin"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
             "revision": {
               "type": "integer"
             },
@@ -3042,9 +3464,12 @@
             "kind",
             "amount",
             "asset",
+            "counterAmount",
+            "counterAsset",
             "counterparty",
             "muxedId",
             "memo",
+            "origin",
             "ledger",
             "txHash",
             "operationId",
@@ -3053,6 +3478,50 @@
             "disposition",
             "ignoredReason",
             "createdAt"
+          ],
+          "type": "object"
+        },
+        "MovementConfirmation": {
+          "additionalProperties": false,
+          "properties": {
+            "attempts": {
+              "type": "integer"
+            },
+            "checkedAt": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "evidence": {
+              "anyOf": [
+                {},
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "firstAttemptAt": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "horizon": {
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "confirmed",
+                "different",
+                "absent",
+                "unavailable"
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "horizon",
+            "checkedAt",
+            "firstAttemptAt",
+            "attempts",
+            "evidence"
           ],
           "type": "object"
         },
@@ -3124,6 +3593,16 @@
               },
               "type": "array"
             },
+            "confirmation": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MovementConfirmation"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
             "decision": {
               "anyOf": [
                 {
@@ -3162,7 +3641,71 @@
             "exceptions",
             "journal",
             "refunds",
-            "decision"
+            "decision",
+            "confirmation"
+          ],
+          "type": "object"
+        },
+        "MovementOrigin": {
+          "additionalProperties": false,
+          "properties": {
+            "balanceId": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "creator": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "ledger": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "memo": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/Memo"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "txHash": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "balanceId",
+            "creator",
+            "memo",
+            "txHash",
+            "ledger"
           ],
           "type": "object"
         },
@@ -3564,6 +4107,7 @@
                 "not_found",
                 "reference_taken",
                 "muxed_id_taken",
+                "fingerprint_taken",
                 "expectation_conflict",
                 "event_history_pruned",
                 "consumer_position_conflict",
@@ -3698,10 +4242,16 @@
               },
               "type": "array"
             },
+            "truncated": {
+              "type": "boolean"
+            },
             "unchanged": {
               "type": "integer"
             },
             "unreplayable": {
+              "type": "integer"
+            },
+            "wouldChangeException": {
               "type": "integer"
             },
             "wouldChangeExpectation": {
@@ -3721,7 +4271,9 @@
             "wouldSettle",
             "wouldGoToPerson",
             "wouldChangeExpectation",
+            "wouldChangeException",
             "unreplayable",
+            "truncated",
             "rows"
           ],
           "type": "object"
@@ -3735,6 +4287,7 @@
                 "would_settle",
                 "would_go_to_person",
                 "would_change_expectation",
+                "would_change_exception",
                 "unreplayable"
               ]
             },
@@ -4443,6 +4996,95 @@
           ],
           "type": "object"
         },
+        "TokenList": {
+          "additionalProperties": false,
+          "properties": {
+            "data": {
+              "items": {
+                "$ref": "#/components/schemas/TokenRegistration"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "type": "object"
+        },
+        "TokenRegistration": {
+          "additionalProperties": false,
+          "properties": {
+            "asset": {
+              "type": "string"
+            },
+            "canonicalAsset": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "contractId": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "createdAt": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "decimals": {
+              "type": "integer"
+            },
+            "name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "network": {
+              "type": "string"
+            },
+            "symbol": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "updatedAt": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          "required": [
+            "network",
+            "asset",
+            "canonicalAsset",
+            "contractId",
+            "decimals",
+            "symbol",
+            "name",
+            "createdAt",
+            "updatedAt"
+          ],
+          "type": "object"
+        },
         "TrialBalanceLine": {
           "properties": {
             "account": {
@@ -4581,6 +5223,75 @@
           ],
           "type": "object"
         },
+        "WalletLimit": {
+          "additionalProperties": false,
+          "properties": {
+            "account": {
+              "type": "string"
+            },
+            "asset": {
+              "type": "string"
+            },
+            "createdAt": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "id": {
+              "type": "string"
+            },
+            "maxAmount": {
+              "anyOf": [
+                {
+                  "pattern": "^[0-9]+(\\.[0-9]+)?$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "minAmount": {
+              "anyOf": [
+                {
+                  "pattern": "^[0-9]+(\\.[0-9]+)?$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "updatedAt": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "account",
+            "asset",
+            "minAmount",
+            "maxAmount",
+            "createdAt",
+            "updatedAt"
+          ],
+          "type": "object"
+        },
+        "WalletLimitList": {
+          "additionalProperties": false,
+          "properties": {
+            "data": {
+              "items": {
+                "$ref": "#/components/schemas/WalletLimit"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "type": "object"
+        },
         "WatchedAccount": {
           "additionalProperties": false,
           "properties": {
@@ -4594,7 +5305,8 @@
             "source": {
               "enum": [
                 "config",
-                "api"
+                "api",
+                "discovered"
               ]
             },
             "sync": {
@@ -5520,6 +6232,156 @@
           "summary": "Move all balances from one account code to another"
         }
       },
+      "/v1/claimable-balances": {
+        "get": {
+          "operationId": "listClaimableBalances",
+          "parameters": [
+            {
+              "in": "query",
+              "name": "after",
+              "required": false,
+              "schema": {
+                "description": "Return records after this `seq`: the `next` of the previous page.",
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            {
+              "in": "query",
+              "name": "limit",
+              "required": false,
+              "schema": {
+                "default": 100,
+                "maximum": 500,
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            {
+              "in": "query",
+              "name": "account",
+              "required": false,
+              "schema": {
+                "pattern": "^G[A-Z2-7]{55}$",
+                "type": "string"
+              }
+            },
+            {
+              "in": "query",
+              "name": "network",
+              "required": false,
+              "schema": {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            {
+              "in": "query",
+              "name": "status",
+              "required": false,
+              "schema": {
+                "enum": [
+                  "waiting",
+                  "claimed",
+                  "gone"
+                ]
+              }
+            },
+            {
+              "in": "query",
+              "name": "all",
+              "required": false,
+              "schema": {
+                "enum": [
+                  "true",
+                  "false"
+                ],
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClaimableBalancePage"
+                  }
+                }
+              },
+              "description": "OK"
+            },
+            "400": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              },
+              "description": "The request was malformed: an unknown or invalid parameter or field (`invalid_request`)."
+            },
+            "401": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              },
+              "description": "No valid API key (`unauthorized`)."
+            },
+            "403": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              },
+              "description": "The API key lacks the scope this operation needs (`forbidden`)."
+            },
+            "429": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              },
+              "description": "This API key is over its request limit (`too_many_requests`). Each key has a token bucket holding one minute of requests, at its own rate or the server default (`serve --api-rate`, 600 a minute).",
+              "headers": {
+                "Retry-After": {
+                  "description": "Whole seconds, rounded up, until the key may send another request.",
+                  "schema": {
+                    "minimum": 1,
+                    "type": "integer"
+                  }
+                }
+              }
+            },
+            "500": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              },
+              "description": "Something failed inside the server (`internal`); the detail says nothing more."
+            }
+          },
+          "security": [
+            {
+              "apiKey": [
+                "read"
+              ]
+            }
+          ],
+          "summary": "Waiting (or historical) claimable balances for watched accounts (#180)"
+        }
+      },
       "/v1/decisions/replay": {
         "get": {
           "operationId": "replayDecisions",
@@ -5587,7 +6449,6 @@
               "name": "limit",
               "required": false,
               "schema": {
-                "default": 1000,
                 "maximum": 5000,
                 "minimum": 1,
                 "type": "integer"
@@ -6336,7 +7197,8 @@
                   "REFUND_UNLINKED",
                   "BALANCE_ATTESTATION_FAILED",
                   "SOURCE_GAP_DETECTED",
-                  "ENRICHMENT_MISSING"
+                  "ENRICHMENT_MISSING",
+                  "WALLET_PROBLEM"
                 ]
               }
             },
@@ -6480,7 +7342,8 @@
                   "REFUND_UNLINKED",
                   "BALANCE_ATTESTATION_FAILED",
                   "SOURCE_GAP_DETECTED",
-                  "ENRICHMENT_MISSING"
+                  "ENRICHMENT_MISSING",
+                  "WALLET_PROBLEM"
                 ]
               }
             },
@@ -7425,6 +8288,10 @@
                       "format": "date-time",
                       "type": "string"
                     },
+                    "fingerprint": {
+                      "description": "When true, allocate a unique sub-unit suffix and add it to `amount`.",
+                      "type": "boolean"
+                    },
                     "memo": {
                       "oneOf": [
                         {
@@ -7582,7 +8449,7 @@
                   }
                 }
               },
-              "description": "The reference or muxed id is already used in this tenant (`reference_taken`, `muxed_id_taken`)."
+              "description": "The reference, muxed id, or fingerprint suffix is already used (`reference_taken`, `muxed_id_taken`, `fingerprint_taken`)."
             },
             "422": {
               "content": {
@@ -7875,6 +8742,10 @@
                       "expiresAt": {
                         "format": "date-time",
                         "type": "string"
+                      },
+                      "fingerprint": {
+                        "description": "When true, allocate a unique sub-unit suffix and add it to `amount`.",
+                        "type": "boolean"
                       },
                       "memo": {
                         "oneOf": [
@@ -9710,6 +10581,355 @@
           "summary": "Reverse a manual journal entry once"
         }
       },
+      "/v1/limits": {
+        "delete": {
+          "operationId": "removeWalletLimit",
+          "parameters": [
+            {
+              "in": "query",
+              "name": "account",
+              "required": true,
+              "schema": {
+                "pattern": "^G[A-Z2-7]{55}$",
+                "type": "string"
+              }
+            },
+            {
+              "in": "query",
+              "name": "asset",
+              "required": true,
+              "schema": {
+                "minLength": 1,
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "204": {
+              "description": "Removed"
+            },
+            "400": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              },
+              "description": "The request was malformed: an unknown or invalid parameter or field (`invalid_request`)."
+            },
+            "401": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              },
+              "description": "No valid API key (`unauthorized`)."
+            },
+            "403": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              },
+              "description": "The API key lacks the scope this operation needs (`forbidden`)."
+            },
+            "404": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              },
+              "description": "No wallet limit exists for that account and asset (`not_found`)."
+            },
+            "429": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              },
+              "description": "This API key is over its request limit (`too_many_requests`). Each key has a token bucket holding one minute of requests, at its own rate or the server default (`serve --api-rate`, 600 a minute).",
+              "headers": {
+                "Retry-After": {
+                  "description": "Whole seconds, rounded up, until the key may send another request.",
+                  "schema": {
+                    "minimum": 1,
+                    "type": "integer"
+                  }
+                }
+              }
+            },
+            "500": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              },
+              "description": "Something failed inside the server (`internal`); the detail says nothing more."
+            }
+          },
+          "security": [
+            {
+              "apiKey": [
+                "accounts"
+              ]
+            }
+          ],
+          "summary": "Remove a wallet balance limit"
+        },
+        "get": {
+          "operationId": "listWalletLimits",
+          "parameters": [
+            {
+              "in": "query",
+              "name": "account",
+              "required": false,
+              "schema": {
+                "pattern": "^G[A-Z2-7]{55}$",
+                "type": "string"
+              }
+            },
+            {
+              "in": "query",
+              "name": "asset",
+              "required": false,
+              "schema": {
+                "minLength": 1,
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/WalletLimitList"
+                  }
+                }
+              },
+              "description": "OK"
+            },
+            "400": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              },
+              "description": "The request was malformed: an unknown or invalid parameter or field (`invalid_request`)."
+            },
+            "401": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              },
+              "description": "No valid API key (`unauthorized`)."
+            },
+            "403": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              },
+              "description": "The API key lacks the scope this operation needs (`forbidden`)."
+            },
+            "429": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              },
+              "description": "This API key is over its request limit (`too_many_requests`). Each key has a token bucket holding one minute of requests, at its own rate or the server default (`serve --api-rate`, 600 a minute).",
+              "headers": {
+                "Retry-After": {
+                  "description": "Whole seconds, rounded up, until the key may send another request.",
+                  "schema": {
+                    "minimum": 1,
+                    "type": "integer"
+                  }
+                }
+              }
+            },
+            "500": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              },
+              "description": "Something failed inside the server (`internal`); the detail says nothing more."
+            }
+          },
+          "security": [
+            {
+              "apiKey": [
+                "read"
+              ]
+            }
+          ],
+          "summary": "List configured minimum and maximum wallet balance limits"
+        },
+        "put": {
+          "operationId": "setWalletLimit",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "account": {
+                      "pattern": "^G[A-Z2-7]{55}$",
+                      "type": "string"
+                    },
+                    "asset": {
+                      "description": "`native` or `CODE:ISSUER`.",
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "maxAmount": {
+                      "anyOf": [
+                        {
+                          "pattern": "^[0-9]+(\\.[0-9]+)?$",
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "minAmount": {
+                      "anyOf": [
+                        {
+                          "pattern": "^[0-9]+(\\.[0-9]+)?$",
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "account",
+                    "asset"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/WalletLimit"
+                  }
+                }
+              },
+              "description": "OK"
+            },
+            "400": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              },
+              "description": "The request was malformed: an unknown or invalid parameter or field (`invalid_request`)."
+            },
+            "401": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              },
+              "description": "No valid API key (`unauthorized`)."
+            },
+            "403": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              },
+              "description": "The API key lacks the scope this operation needs (`forbidden`)."
+            },
+            "422": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              },
+              "description": "Invalid asset or limit amount (`invalid_expectation`)."
+            },
+            "429": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              },
+              "description": "This API key is over its request limit (`too_many_requests`). Each key has a token bucket holding one minute of requests, at its own rate or the server default (`serve --api-rate`, 600 a minute).",
+              "headers": {
+                "Retry-After": {
+                  "description": "Whole seconds, rounded up, until the key may send another request.",
+                  "schema": {
+                    "minimum": 1,
+                    "type": "integer"
+                  }
+                }
+              }
+            },
+            "500": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              },
+              "description": "Something failed inside the server (`internal`); the detail says nothing more."
+            }
+          },
+          "security": [
+            {
+              "apiKey": [
+                "accounts"
+              ]
+            }
+          ],
+          "summary": "Set or update a wallet balance limit for an account and asset"
+        }
+      },
       "/v1/movements": {
         "get": {
           "operationId": "listMovements",
@@ -9910,6 +11130,16 @@
                 "maximum": 38,
                 "minimum": 0,
                 "type": "integer"
+              }
+            },
+            {
+              "in": "query",
+              "name": "counterAsset",
+              "required": false,
+              "schema": {
+                "description": "Path-payment counter asset (`native` or `CODE:ISSUER`).",
+                "minLength": 1,
+                "type": "string"
               }
             },
             {
@@ -13016,6 +14246,257 @@
           "summary": "End a schedule"
         }
       },
+      "/v1/tokens": {
+        "get": {
+          "operationId": "listTokens",
+          "parameters": [
+            {
+              "in": "query",
+              "name": "network",
+              "required": false,
+              "schema": {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            {
+              "in": "query",
+              "name": "limit",
+              "required": false,
+              "schema": {
+                "default": 100,
+                "maximum": 500,
+                "minimum": 1,
+                "type": "integer"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/TokenList"
+                  }
+                }
+              },
+              "description": "OK"
+            },
+            "400": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              },
+              "description": "The request was malformed: an unknown or invalid parameter or field (`invalid_request`)."
+            },
+            "401": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              },
+              "description": "No valid API key (`unauthorized`)."
+            },
+            "403": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              },
+              "description": "The API key lacks the scope this operation needs (`forbidden`)."
+            },
+            "429": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              },
+              "description": "This API key is over its request limit (`too_many_requests`). Each key has a token bucket holding one minute of requests, at its own rate or the server default (`serve --api-rate`, 600 a minute).",
+              "headers": {
+                "Retry-After": {
+                  "description": "Whole seconds, rounded up, until the key may send another request.",
+                  "schema": {
+                    "minimum": 1,
+                    "type": "integer"
+                  }
+                }
+              }
+            },
+            "500": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              },
+              "description": "Something failed inside the server (`internal`); the detail says nothing more."
+            }
+          },
+          "security": [
+            {
+              "apiKey": [
+                "read"
+              ]
+            }
+          ],
+          "summary": "Registered tokens (#178)"
+        },
+        "post": {
+          "operationId": "registerToken",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "asset": {
+                      "maxLength": 128,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "canonicalAsset": {
+                      "maxLength": 128,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "contractId": {
+                      "pattern": "^C[A-Z2-7]{55}$",
+                      "type": "string"
+                    },
+                    "decimals": {
+                      "maximum": 38,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "name": {
+                      "maxLength": 128,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "network": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "symbol": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "network",
+                    "asset",
+                    "decimals"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "201": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/TokenRegistration"
+                  }
+                }
+              },
+              "description": "Registered"
+            },
+            "400": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              },
+              "description": "The request was malformed: an unknown or invalid parameter or field (`invalid_request`)."
+            },
+            "401": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              },
+              "description": "No valid API key (`unauthorized`)."
+            },
+            "403": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              },
+              "description": "The API key lacks the scope this operation needs (`forbidden`)."
+            },
+            "422": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              },
+              "description": "Invalid token fields (`invalid_expectation`)."
+            },
+            "429": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              },
+              "description": "This API key is over its request limit (`too_many_requests`). Each key has a token bucket holding one minute of requests, at its own rate or the server default (`serve --api-rate`, 600 a minute).",
+              "headers": {
+                "Retry-After": {
+                  "description": "Whole seconds, rounded up, until the key may send another request.",
+                  "schema": {
+                    "minimum": 1,
+                    "type": "integer"
+                  }
+                }
+              }
+            },
+            "500": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              },
+              "description": "Something failed inside the server (`internal`); the detail says nothing more."
+            }
+          },
+          "security": [
+            {
+              "apiKey": [
+                "accounts"
+              ]
+            }
+          ],
+          "summary": "Register a token and fix its decimals (#178)"
+        }
+      },
       "/v1/webhooks": {
         "get": {
           "description": "Consumers are discovered from saved positions, delivery attempts and replay audits, so a consumer configured with `--webhook-url` still appears before its first delivery round.",
@@ -13540,6 +15021,56 @@
             }
           },
           "summary": "A payment allocation was reversed"
+        }
+      },
+      "claimable_balance.waiting": {
+        "post": {
+          "parameters": [
+            {
+              "description": "HMAC-SHA256 signature: t=<unix_timestamp>,v1=<hex_signature>",
+              "in": "header",
+              "name": "Nostro-Signature",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "description": "Unique event identifier",
+              "in": "header",
+              "name": "Nostro-Event-Id",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "description": "The event type",
+              "in": "header",
+              "name": "Nostro-Event-Type",
+              "required": true,
+              "schema": {
+                "const": "claimable_balance.waiting",
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClaimableBalanceWaitingEvent"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "The event was received and stored; any 2xx status acknowledges receipt."
+            }
+          },
+          "summary": "A waiting claimable balance in a shown asset was discovered"
         }
       },
       "exception.dismissed": {
