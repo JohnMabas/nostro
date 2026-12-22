@@ -245,6 +245,12 @@ export async function checkNetwork(store: Store, source: MovementSource): Promis
   // public and testnet must have their known passphrases; other labels keep the first one seen.
   const known: Readonly<Record<string, string>> = PAYMENT_REQUEST_NETWORK_PASSPHRASES
   const expected = Object.hasOwn(known, source.network) ? known[source.network] : pinned?.passphrase
+  if (identity.passphrase === '') {
+    if (expected !== undefined) {
+      throw new NetworkChangedError(source.network, expected, identity.passphrase)
+    }
+    return
+  }
   if (expected !== undefined && expected !== identity.passphrase) {
     throw new NetworkChangedError(source.network, expected, identity.passphrase)
   }

@@ -180,6 +180,9 @@ function decideSingleMemo(
   if (movement.kind === 'fee') {
     return { outcome: 'ignore', reason: 'network fee: posted to expense, never matched' }
   }
+  if (movement.kind === 'clawback') {
+    return { outcome: 'ignore', reason: 'clawback: posted to its own account, never matched' }
+  }
 
   const rawSignals = candidates.map((candidate) => ({
     candidate,
